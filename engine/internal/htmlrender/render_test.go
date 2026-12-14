@@ -3,10 +3,13 @@ package htmlrender
 import (
 	"bytes"
 	"context"
-	"github.com/diarsa/laravel-go-pdf/engine/internal/protocol"
 	"io"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/diarsa/laravel-go-pdf/engine/internal/protocol"
 )
 
 func TestHTML(t *testing.T) {
@@ -23,6 +26,45 @@ func TestHTML(t *testing.T) {
 		t.Fatal("HTML text was not painted/embedded")
 	}
 }
+
+func TestPDFFontMetricsUseNormalizedOpenTypeUnits(t *testing.T) {
+	c := protocol.Config{Protocol: 1, Mode: "html", Paper: "a4", Compression: true, Limits: protocol.DefaultLimits()}
+	var out bytes.Buffer
+	if _, err := Render(context.Background(), strings.NewReader(`<h1>Invoice 123</h1><p>Service payment</p>`), &out, c); err != nil {
+		t.Fatal(err)
+	}
+	pdf := string(out.Bytes())
+	metric := regexp.MustCompile(`/Ascent (-?[0-9.]+)/Descent (-?[0-9.]+)`).FindAllStringSubmatch(pdf, -1)
+	if len(metric) == 0 {
+		t.Fatal("PDF has no embedded font ascent/descent metrics")
+	}
+	for _, pair := range metric {
+		for _, raw := range pair[1:] {
+			value, err := strconv.ParseFloat(raw, 64)
+			if err != nil || value < -2000 || value > 2000 {
+				t.Fatalf("font metric %q is outside normalized 1000-unit em scale", raw)
+			}
+		}
+	}
+	bbox := regexp.MustCompile(`/FontBBox \[(-?[0-9.]+) (-?[0-9.]+) (-?[0-9.]+) (-?[0-9.]+)\]`).FindAllStringSubmatch(pdf, -1)
+	if len(bbox) == 0 {
+		t.Fatal("PDF has no embedded font bounding box")
+	}
+	for _, bounds := range bbox {
+		values := make([]float64, 4)
+		for i, raw := range bounds[1:] {
+			value, err := strconv.ParseFloat(raw, 64)
+			if err != nil || value < -2000 || value > 2000 {
+				t.Fatalf("font bounding-box value %q is outside normalized 1000-unit em scale", raw)
+			}
+			values[i] = value
+		}
+		if values[2] <= values[0] || values[3] <= values[1] {
+			t.Fatalf("invalid font bounding box %v", values)
+		}
+	}
+}
+
 func TestBlockedContent(t *testing.T) {
 	c := protocol.Config{Protocol: 1, Mode: "html", Paper: "a4", Limits: protocol.DefaultLimits()}
 	for _, s := range []string{`<script>alert(1)</script>`, `<iframe src="file:///etc/passwd"></iframe>`, `<img src="https://example.com/a.png">`, `<p style="unsupported-property:1">Example</p>`, `<img src="file:///etc/passwd">`} {

@@ -34,9 +34,10 @@ func (f *gotextFont) Description() backend.FontDescription {
 		Style:  fontStyle(meta.Aspect.Style),
 		Weight: int(meta.Aspect.Weight),
 	}
-	if f.size != 0 {
-		out.Ascent = extents.Ascender * 1000 / utils.Fl(f.size)
-		out.Descent = extents.Descender * 1000 / utils.Fl(f.size)
+	if upem := f.face.Upem(); upem != 0 {
+		scale := float32(1000) / float32(upem)
+		out.Ascent = extents.Ascender * scale
+		out.Descent = extents.Descender * scale
 	}
 
 	out.IsOpentype = true
@@ -169,24 +170,25 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 				// Ink bounding box and logical widths in font
 				if _, in := outFont.Extents[outGlyph.Glyph]; !in {
 					extents, _ := face.GlyphExtents(glyph)
-					x1, y1, x2, y2 := extents.XBearing, -extents.YBearing-extents.Height,
-						extents.XBearing+extents.Width, -extents.YBearing
+					scale := float32(1000) / float32(face.Upem())
+					x1, y1, x2, y2 := extents.XBearing*scale, (extents.YBearing+extents.Height)*scale,
+						(extents.XBearing+extents.Width)*scale, extents.YBearing*scale
 					if int(x1) < outFont.Bbox[0] {
-						outFont.Bbox[0] = int(x1 * 1000 / fontSize)
+						outFont.Bbox[0] = int(x1)
 					}
 					if int(y1) < outFont.Bbox[1] {
-						outFont.Bbox[1] = int(y1 * 1000 / fontSize)
+						outFont.Bbox[1] = int(y1)
 					}
 					if int(x2) > outFont.Bbox[2] {
-						outFont.Bbox[2] = int(x2 * 1000 / fontSize)
+						outFont.Bbox[2] = int(x2)
 					}
 					if int(y2) > outFont.Bbox[3] {
-						outFont.Bbox[3] = int(y2 * 1000 / fontSize)
+						outFont.Bbox[3] = int(y2)
 					}
 					outFont.Extents[outGlyph.Glyph] = backend.GlyphExtents{
-						Width:  int(extents.Width / 1024 * 1000),
-						Y:      int(extents.YBearing / 1024 * 1000),
-						Height: int(extents.Height / 1024 * 1000),
+						Width:  int(face.HorizontalAdvance(glyph) * scale),
+						Y:      int(extents.YBearing * scale),
+						Height: int(extents.Height * scale),
 					}
 				}
 

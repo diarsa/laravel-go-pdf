@@ -16,6 +16,8 @@ Local changes:
   spacing, so repainting/reusing a line cannot accumulate extra spacing.
 - Support explicit bundled family fallbacks in font queries, after the requested
   family. An application-provided @font-face with the exact name takes priority.
+- Normalize GoText font descriptors, glyph widths and bounding boxes using the
+  OpenType units-per-em value so PDF readers receive valid 1000-unit metrics.
 - html/document/bounds.go exposes conservative laid-out content bounds for fitting
   each logical page into the upper half of its own sheet. Border boxes,
   transformed descendants and margin content are included; canvas backgrounds
