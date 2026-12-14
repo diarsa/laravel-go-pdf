@@ -40,7 +40,11 @@ final class PdfFactory
                 throw new PdfException('HTML input must not use symbolic links.');
             }
         }
-        if (! $allowed || ! $canonical || ! is_file($canonical) || filesize($canonical) > min(8 * 1024 * 1024, $this->config->get('go-pdf.limits.input_bytes'))) {
+        if (! $canonical || ! is_file($canonical)) {
+            throw new PdfException('HTML input file is unavailable, outside allowed paths, or oversized.');
+        }
+        $size = filesize($canonical);
+        if (! $allowed || $size === false || $size > min(8 * 1024 * 1024, $this->config->get('go-pdf.limits.input_bytes'))) {
             throw new PdfException('HTML input file is unavailable, outside allowed paths, or oversized.');
         }
         $html = file_get_contents($canonical);

@@ -15,13 +15,13 @@ composer require diarsa/laravel-go-pdf
 php artisan go-pdf:doctor
 ```
 
-For this development checkout, use a Composer path repository pointing to this directory (a built-in platform binary is included), or build the engines with Go 1.27.4 and `php scripts/build-binaries.php`. Auto-discovery registers `GoPdfServiceProvider`. Config publishing is optional:
+For this development checkout, use a Composer path repository pointing to this directory (a built-in platform binary is included), or build the engines with Go 1.27.5 and `php scripts/build-binaries.php`. Auto-discovery registers `GoPdfServiceProvider`. Config publishing is optional:
 
 ```sh
 php artisan vendor:publish --tag=go-pdf-config
 ```
 
-PHP 8.4/8.5 and Laravel 11/12/13 constraints are declared. Locally tested: Laravel 13/PHP 8.5/macOS ARM64. The other combinations have CI jobs but must pass in the actual remote environment before stable support is announced.
+PHP 8.4/8.5 and Laravel 11/12/13 constraints are declared. CI currently tests Laravel 12/13; Laravel 11 reached end of security support on March 12, 2026, so its vulnerable versions are blocked by Composer during CI dependency resolution. Locally tested: Laravel 13/PHP 8.5/macOS ARM64.
 
 ## Blade and HTML
 

@@ -1,6 +1,6 @@
 module github.com/diarsa/laravel-go-pdf/engine
 
-go 1.27.4
+go 1.27.5
 
 replace github.com/benoitkugler/webrender => ./third_party/webrender
 

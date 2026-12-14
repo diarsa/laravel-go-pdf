@@ -14,7 +14,7 @@ See benchmarks/results and the CI workflows for exact reproducible commands. A w
 
 ## Required before stable publication
 
-- Run PHP 8.4/8.5 × Laravel 11/12/13 CI matrix, Linux Debian/Ubuntu/Alpine execution, AMD64/ARM64, macOS AMD64 and Windows execution/permissions/rename behavior.
+- Run PHP 8.4/8.5 × Laravel 12/13 CI matrix, Linux Debian/Ubuntu/Alpine execution, AMD64/ARM64, macOS AMD64 and Windows execution/permissions/rename behavior. Laravel 11 security support ended March 12, 2026, and its vulnerable releases are blocked during Composer dependency resolution.
 - Run qpdf/Poppler structural, text and visual CI checks and a versioned visual corpus for invoice, mixed layout, long rows, custom fonts, CJK/Arabic, SVG, image bombs and malicious HTML/SVG.
 - Expand deterministic cleanup and interrupted-job tests under real PHP-FPM, Horizon/Redis Queue, Octane/Swoole and FrankenPHP. Package state isolation tests do not certify those server lifecycles.
 - Test the distributed semaphore against an actual Redis server, lease expiry, host clock failures and worker termination. Test stream uploads against S3 (current test uses Laravel local fake disk).
