@@ -1,0 +1,12 @@
+/vendor/
+/engine/.cache/
+/.cache/
+/build/
+/benchmarks/results/*.pdf
+.phpunit.cache/
+*.prof
+*.trace
+/benchmarks/dompdf/vendor/
+/engine/*.test
+/benchmarks/candidates/*.prof
+/engine/vendor/

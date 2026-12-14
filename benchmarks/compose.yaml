@@ -1,0 +1,16 @@
+# Isolated native stress runs. Does not include Laravel/application/database RAM.
+services:
+  native:
+    image: alpine:3.23
+    user: "1000:1000"
+    network_mode: none
+    read_only: true
+    cpus: "${BENCH_CPUS:-1}"
+    mem_limit: "${BENCH_MEMORY:-512m}"
+    pids_limit: 128
+    volumes:
+      - ../binaries:/engines:ro
+      - ../build:/work
+    working_dir: /work
+    # Generate config/input on the host first. Use a fresh output path per run.
+    command: ["/engines/go-pdf-linux-${BENCH_ARCH:-amd64}", "--config", "/work/config.json", "--input", "/work/input.ndjson", "--output", "/work/container.pdf"]

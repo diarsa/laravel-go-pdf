@@ -1,0 +1,216 @@
+{
+    "date": "2026-12-14T02:04:02+00:00",
+    "os": "Darwin Bayus-MacBook-Pro.local 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:40:51 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T8112 arm64",
+    "php": "8.5.12",
+    "runs": 3,
+    "constraints": "unconstrained host; not a 512 MB/1 vCPU container",
+    "engine_manifest": {
+        "version": "0.1.0-alpha.1",
+        "protocol": 1,
+        "binaries": {
+            "linux-amd64": {
+                "file": "go-pdf-linux-amd64",
+                "sha256": "ab1013d6063be1ead4512385519dc89e3edc08670456406972782c2047643319",
+                "native": {
+                    "file": "go-pdf-native-linux-amd64",
+                    "sha256": "6b114770b49e191725284a9ca9efddfcc31ab20a8cb6b2b121e9214c3f37347d"
+                }
+            },
+            "linux-arm64": {
+                "file": "go-pdf-linux-arm64",
+                "sha256": "058f83e360284373d6487f7bf5b3280d117d0e8360379dd0bb9a7493e5df6b06",
+                "native": {
+                    "file": "go-pdf-native-linux-arm64",
+                    "sha256": "5970813bbc1988429eb4c2bf4919884a37980780295e79665154761cb281056e"
+                }
+            },
+            "darwin-amd64": {
+                "file": "go-pdf-darwin-amd64",
+                "sha256": "b6857ca729877ddb8834b6dbb4918cbb6658549b9ae073621a448f2c465b95df",
+                "native": {
+                    "file": "go-pdf-native-darwin-amd64",
+                    "sha256": "bfbd06cb25b0f9900f505532d8734bbc0f22a5bc4a73fa65f80e68eb0a6341e4"
+                }
+            },
+            "darwin-arm64": {
+                "file": "go-pdf-darwin-arm64",
+                "sha256": "a628c8246dccb38a0668cb741832bf9f38c1ea7ee47de12afdfe1849ecf3cd38",
+                "native": {
+                    "file": "go-pdf-native-darwin-arm64",
+                    "sha256": "0a1af29513f036862adb8f1fad49b3f3758d1a2b191abb34609cf83a00015c40"
+                }
+            },
+            "windows-amd64": {
+                "file": "go-pdf-windows-amd64.exe",
+                "sha256": "39617a0aef358666d61f6d78ba55b539b5f92cfa5ce95b1d9f23833afa81555c",
+                "native": {
+                    "file": "go-pdf-native-windows-amd64.exe",
+                    "sha256": "5fca29a8675b04850092bde0956175e71779a54fcfd3d16095acf1a9ad6eaa09"
+                }
+            }
+        }
+    },
+    "go_mod": "module github.com/diarsa/laravel-go-pdf/engine\n\ngo 1.27.4\n\nrequire (\n\tgithub.com/benoitkugler/go-weasyprint v0.0.16\n\tgithub.com/benoitkugler/webrender v0.0.15\n\tgithub.com/go-text/typesetting v0.3.6-0.20261001104650-7f66441ebcc8\n\tgithub.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e\n\tgolang.org/x/image v0.49.0\n\tgolang.org/x/net v0.65.0\n)\n\nrequire (\n\tgithub.com/benoitkugler/pdf v0.0.16 // indirect\n\tgithub.com/benoitkugler/pstokenizer v1.0.1 // indirect\n\tgithub.com/benoitkugler/textlayout v0.3.2 // indirect\n\tgithub.com/benoitkugler/textprocessing v0.0.6 // indirect\n\tgolang.org/x/text v0.45.0 // indirect\n)\n",
+    "results": [
+        {
+            "cpu_sys_s": 0.016167,
+            "cpu_user_s": 0.069237,
+            "exit_code": 0,
+            "rss_bytes": 42418176,
+            "seconds": 0.119504208,
+            "status": "ok",
+            "pdf_bytes": 12377,
+            "php_peak_bytes": 12582912,
+            "renderer": "dompdf",
+            "pages": 1,
+            "run": 1,
+            "input_spool_bytes": 2014,
+            "correctness": "pending-independent-validation"
+        },
+        {
+            "cpu_sys_s": 0.012015,
+            "cpu_user_s": 0.067035,
+            "exit_code": 0,
+            "rss_bytes": 42418176,
+            "seconds": 0.094929458,
+            "status": "ok",
+            "pdf_bytes": 12377,
+            "php_peak_bytes": 12582912,
+            "renderer": "dompdf",
+            "pages": 1,
+            "run": 2,
+            "input_spool_bytes": 2014,
+            "correctness": "pending-independent-validation"
+        },
+        {
+            "cpu_sys_s": 0.012042,
+            "cpu_user_s": 0.066992,
+            "exit_code": 0,
+            "rss_bytes": 42434560,
+            "seconds": 0.096204333,
+            "status": "ok",
+            "pdf_bytes": 12377,
+            "php_peak_bytes": 12582912,
+            "renderer": "dompdf",
+            "pages": 1,
+            "run": 3,
+            "input_spool_bytes": 2014,
+            "correctness": "pending-independent-validation"
+        },
+        {
+            "cpu_sys_s": 0.025786,
+            "cpu_user_s": 0.368586,
+            "exit_code": 0,
+            "rss_bytes": 60801024,
+            "seconds": 0.426807459,
+            "status": "ok",
+            "pdf_bytes": 37302,
+            "php_peak_bytes": 29360128,
+            "renderer": "dompdf",
+            "pages": 10,
+            "run": 1,
+            "input_spool_bytes": 20203,
+            "correctness": "pending-independent-validation"
+        },
+        {
+            "cpu_sys_s": 0.024989,
+            "cpu_user_s": 0.368281,
+            "exit_code": 0,
+            "rss_bytes": 60817408,
+            "seconds": 0.415205416,
+            "status": "ok",
+            "pdf_bytes": 37302,
+            "php_peak_bytes": 29360128,
+            "renderer": "dompdf",
+            "pages": 10,
+            "run": 2,
+            "input_spool_bytes": 20203,
+            "correctness": "pending-independent-validation"
+        },
+        {
+            "cpu_sys_s": 0.031659,
+            "cpu_user_s": 0.387006,
+            "exit_code": 0,
+            "rss_bytes": 57458688,
+            "seconds": 0.464621542,
+            "status": "ok",
+            "pdf_bytes": 37302,
+            "php_peak_bytes": 29360128,
+            "renderer": "dompdf",
+            "pages": 10,
+            "run": 3,
+            "input_spool_bytes": 20203,
+            "correctness": "pending-independent-validation"
+        },
+        {
+            "cpu_sys_s": 0.159033,
+            "cpu_user_s": 5.71244,
+            "exit_code": 0,
+            "rss_bytes": 221970432,
+            "seconds": 6.069421583,
+            "status": "ok",
+            "pdf_bytes": 287074,
+            "php_peak_bytes": 188743680,
+            "renderer": "dompdf",
+            "pages": 100,
+            "run": 1,
+            "input_spool_bytes": 202093,
+            "correctness": "pending-independent-validation"
+        },
+        {
+            "cpu_sys_s": 0.059439,
+            "cpu_user_s": 5.384084,
+            "exit_code": 0,
+            "rss_bytes": 219856896,
+            "seconds": 5.478146417,
+            "status": "ok",
+            "pdf_bytes": 287074,
+            "php_peak_bytes": 188743680,
+            "renderer": "dompdf",
+            "pages": 100,
+            "run": 2,
+            "input_spool_bytes": 202093,
+            "correctness": "pending-independent-validation"
+        },
+        {
+            "cpu_sys_s": 0.055597,
+            "cpu_user_s": 5.312872,
+            "exit_code": 0,
+            "rss_bytes": 230883328,
+            "seconds": 5.395002584,
+            "status": "ok",
+            "pdf_bytes": 287074,
+            "php_peak_bytes": 188743680,
+            "renderer": "dompdf",
+            "pages": 100,
+            "run": 3,
+            "input_spool_bytes": 202093,
+            "correctness": "pending-independent-validation"
+        }
+    ],
+    "validation": {
+        "method": "macOS PDFKit independent page/text parser",
+        "scope": "final file per renderer and page count, not every repeated run",
+        "checks": "all sequential record IDs exactly once; 30 records/page; repeating column header/title/footer",
+        "checked": [
+            {
+                "renderer": "dompdf",
+                "pages": 1,
+                "records": 30,
+                "pdf_sha256": "38fb255252313ecade8531f41a700d0670f44a616a5840c816f3335b3a9dec9a"
+            },
+            {
+                "renderer": "dompdf",
+                "pages": 10,
+                "records": 300,
+                "pdf_sha256": "82e59debfe72d47dfceaa36ff9c72401aa492d56123236c1f3c5bc4d41e4548e"
+            },
+            {
+                "renderer": "dompdf",
+                "pages": 100,
+                "records": 3000,
+                "pdf_sha256": "923447d98e1f09595233c2eb972412847073199954f3e89d808b9cc3da0a2f21"
+            }
+        ]
+    }
+}

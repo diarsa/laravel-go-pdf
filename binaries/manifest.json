@@ -1,0 +1,46 @@
+{
+    "version": "0.1.0-alpha.1",
+    "protocol": 1,
+    "binaries": {
+        "linux-amd64": {
+            "file": "go-pdf-linux-amd64",
+            "sha256": "a2015f42b5a63e3898a0756e7a5c6194645dd9e727228dc20591f34f4de02f28",
+            "native": {
+                "file": "go-pdf-native-linux-amd64",
+                "sha256": "0e34afabc2fa33dcf7dfe772b396d55f7080ec7702a19bf82378782425b394f3"
+            }
+        },
+        "linux-arm64": {
+            "file": "go-pdf-linux-arm64",
+            "sha256": "9d8caf82deb7c3ff479bf8b24a14e5a51114c3f2404c3196f584379f42cde144",
+            "native": {
+                "file": "go-pdf-native-linux-arm64",
+                "sha256": "9130add72b1ca86ebd61f8a276e14a9bab473ec50a96d4cd7e1c1858b3ea3b4c"
+            }
+        },
+        "darwin-amd64": {
+            "file": "go-pdf-darwin-amd64",
+            "sha256": "a01c301a055f5ba34025c9b585275a9e7521d799380cb0960a8da3122a555d6d",
+            "native": {
+                "file": "go-pdf-native-darwin-amd64",
+                "sha256": "491d858a9bca980b83041a478f00b429c3e9f66fab1fed458d8d0bdf58404ca5"
+            }
+        },
+        "darwin-arm64": {
+            "file": "go-pdf-darwin-arm64",
+            "sha256": "78885421f0ada25e4a72f95df1dd8b8ebd15f9f51a8d0eb714c41d9cc0ee9802",
+            "native": {
+                "file": "go-pdf-native-darwin-arm64",
+                "sha256": "d9cc55c36b07651d645b0fcc900b379804d9aa0aa50c74bf4ce1c0b1bbdeba06"
+            }
+        },
+        "windows-amd64": {
+            "file": "go-pdf-windows-amd64.exe",
+            "sha256": "3daf51bd8944a9a3a37b6e7af458acfa029f11111416d6efa139c2075d5dac6e",
+            "native": {
+                "file": "go-pdf-native-windows-amd64.exe",
+                "sha256": "9f49d99767cb6f002eaf259198d45c2a6f7e1014867b8876f51fbd6530c776fa"
+            }
+        }
+    }
+}

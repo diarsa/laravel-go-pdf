@@ -1,0 +1,83 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: engine/go.mod
+          cache-dependency-path: engine/go.sum
+      - run: test -z "$(gofmt -l cmd internal)"
+        working-directory: engine
+      - run: go vet ./... && go test -race ./...
+        working-directory: engine
+      - run: go test ./internal/native -run=^$ -fuzz=FuzzNative -fuzztime=20s -parallel=2
+        working-directory: engine
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.8.0 ./...
+        working-directory: engine
+  php:
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5']
+        laravel: ['11', '12', '13']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, dom, xml, fileinfo
+          tools: composer:v2
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: engine/go.mod
+          cache-dependency-path: engine/go.sum
+      - run: php scripts/build-binaries.php linux-amd64
+      - name: Select framework
+        run: |
+          case '${{ matrix.laravel }}' in
+            11) composer require --dev 'orchestra/testbench:^9.0' 'phpunit/phpunit:^11.5' --no-update ;;
+            12) composer require --dev 'orchestra/testbench:^10.0' --no-update ;;
+            13) composer require --dev 'orchestra/testbench:^11.0' --no-update ;;
+          esac
+          composer update --prefer-dist --no-interaction --no-progress
+      - run: composer test
+      - run: composer analyse
+      - run: vendor/bin/pint --test
+      - run: composer audit --locked
+  validate-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: engine/go.mod
+          cache-dependency-path: engine/go.sum
+      - run: sudo apt-get update && sudo apt-get install -y php-cli qpdf poppler-utils
+      - run: php scripts/build-binaries.php linux-amd64
+      - run: |
+          php benchmarks/generate.php 1000 build
+          binaries/go-pdf-linux-amd64 --config build/config.json --input build/input.ndjson --output build/report.pdf
+          qpdf --check build/report.pdf
+          pdftotext -layout build/report.pdf build/report.txt
+          php benchmarks/validate-text.php build/report.txt 1000
+          pdftoppm -f 1 -singlefile -scale-to 1200 -png build/report.pdf build/report
+          php -r '$c=json_decode(file_get_contents("build/config.json"),true);$c["mode"]="html";file_put_contents("build/html-config.json",json_encode($c));file_put_contents("build/invoice.html","<h1>Invoice 123</h1><p>Cafe report</p><table><tr><td>Service payment</td><td>125.00</td></tr></table>");'
+          binaries/go-pdf-linux-amd64 --config build/html-config.json --input build/invoice.html --output build/invoice.pdf
+          qpdf --check build/invoice.pdf
+          pdftotext build/invoice.pdf build/invoice.txt
+          php -r '$s=file_get_contents("build/invoice.txt");foreach(["Invoice 123","Service payment","125.00"]as$t){if(!str_contains($s,$t))throw new RuntimeException("Missing HTML text");}'
+          pdftoppm -f 1 -singlefile -scale-to 1200 -png build/invoice.pdf build/invoice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-validation
+          path: |
+            build/report.png
+            build/report.pdf
+            build/invoice.pdf
+            build/invoice.png

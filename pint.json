@@ -1,0 +1,4 @@
+{
+    "preset": "laravel",
+    "exclude": ["build", ".cache", "integrations", "engine"]
+}

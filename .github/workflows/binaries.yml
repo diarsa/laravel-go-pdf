@@ -1,0 +1,43 @@
+name: Build distribution (no publishing)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: engine/go.mod
+          cache-dependency-path: engine/go.sum
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+      - run: php scripts/build-binaries.php
+      - run: sha256sum binaries/go-pdf-* > binaries/SHA256SUMS
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: binaries/*
+      - run: COMPOSER_ROOT_VERSION=0.1.0-alpha.1 composer archive --format=zip --dir=build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composer-distribution
+          path: |
+            build/*.zip
+            binaries/manifest.json
+            binaries/SHA256SUMS
+      - name: Prepare matching LGPL dependency source snapshot
+        run: |
+          cd engine
+          go mod vendor
+          cd ..
+          tar -czf build/engine-source.tar.gz engine/cmd engine/internal engine/go.mod engine/go.sum engine/third_party engine/vendor scripts/build-binaries.php docs/licenses THIRD_PARTY_NOTICES.md LICENSE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matching-engine-source
+          path: build/engine-source.tar.gz

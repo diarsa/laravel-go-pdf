@@ -1,0 +1,58 @@
+name: Native constrained stress
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        budget:
+          - {memory: 512m, cpus: 1}
+          - {memory: 1g, cpus: 1}
+          - {memory: 2g, cpus: 2}
+        concurrency: [1, 2, 4, 8]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: engine/go.mod
+          cache-dependency-path: engine/go.sum
+      - run: sudo apt-get update && sudo apt-get install -y php-cli
+      - run: php scripts/build-binaries.php linux-amd64 && php benchmarks/generate.php 5000 build
+      - run: chmod 0777 build
+      - name: Execute within hard container budget
+        env:
+          BENCH_MEMORY: ${{ matrix.budget.memory }}
+          BENCH_CPUS: ${{ matrix.budget.cpus }}
+          BENCH_CONCURRENCY: ${{ matrix.concurrency }}
+        run: |
+          docker run --name pdf-stress --memory "$BENCH_MEMORY" --cpus "$BENCH_CPUS" --pids-limit 256 --network none --read-only --user 1000:1000 --env BENCH_CONCURRENCY --mount "type=bind,src=$PWD/binaries,dst=/engines,readonly" --mount "type=bind,src=$PWD/build,dst=/work" alpine:3.23 sh -c '
+            start=$(date +%s)
+            pids=""
+            for i in $(seq 1 "$BENCH_CONCURRENCY"); do
+              /engines/go-pdf-native-linux-amd64 --config /work/config.json --input /work/input.ndjson --output /work/report-$i.pdf > /work/stdout-$i.json 2> /work/stderr-$i.json &
+              pids="$pids $!"
+            done
+            result=0
+            for pid in $pids; do wait "$pid" || result=1; done
+            end=$(date +%s)
+            echo "$((end-start))" > /work/wall-seconds.txt
+            cat /sys/fs/cgroup/memory.peak > /work/container-memory-peak-bytes.txt
+            cat /sys/fs/cgroup/memory.events > /work/container-memory-events.txt
+            exit "$result"
+          '
+      - if: always()
+        run: docker inspect pdf-stress > build/container-inspect.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stress-${{ matrix.budget.memory }}-${{ matrix.budget.cpus }}cpu-${{ matrix.concurrency }}process
+          path: |
+            build/*seconds.txt
+            build/container-*.txt
+            build/container-inspect.json
+            build/stdout-*.json
+            build/stderr-*.json

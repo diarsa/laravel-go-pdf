@@ -1,0 +1,10 @@
+/.github export-ignore
+/.cache export-ignore
+/engine/.cache export-ignore
+/vendor export-ignore
+/build export-ignore
+/.phpunit.cache export-ignore
+/benchmarks/results/*.pdf export-ignore
+/benchmarks/dompdf/vendor export-ignore
+/engine/vendor export-ignore
+/integrations export-ignore

@@ -1,0 +1,60 @@
+--- a/app/Helpers/GlobalHelper.php
++++ b/app/Helpers/GlobalHelper.php
+@@ -339,6 +339,46 @@
+         $monthName = Carbon::parse("2022-$monthNumber-01")->locale($locale)->translatedFormat('F');
+ 
+         return $monthName;
++    }
++
++    /**
++     * Format an existing month/year label using Indonesian month names.
++     * Accepts numeric month values, English labels from getMonthName(), and
++     * already localized Indonesian labels.
++     */
++    public static function monthYearToIndonesian($monthYear)
++    {
++        if ($monthYear === null || trim((string) $monthYear) === '') {
++            return '-';
++        }
++
++        $value = trim((string) $monthYear);
++        if (preg_match('/^(\d{1,2})\s+(\d{4})$/', $value, $matches)) {
++            $month = (int) $matches[1];
++            $year = $matches[2];
++            if ($month < 1 || $month > 12) {
++                return $value;
++            }
++
++            return Carbon::createFromDate((int) $year, $month, 1)->locale('id')->translatedFormat('F Y');
++        }
++
++        if (preg_match('/^(.+?)\s+(\d{4})$/u', $value, $matches)) {
++            $months = [
++                'january' => 1, 'february' => 2, 'march' => 3, 'april' => 4,
++                'may' => 5, 'june' => 6, 'july' => 7, 'august' => 8,
++                'september' => 9, 'october' => 10, 'november' => 11, 'december' => 12,
++                'januari' => 1, 'februari' => 2, 'maret' => 3, 'april' => 4,
++                'mei' => 5, 'juni' => 6, 'juli' => 7, 'agustus' => 8,
++                'september' => 9, 'oktober' => 10, 'november' => 11, 'desember' => 12,
++            ];
++            $month = $months[mb_strtolower($matches[1])] ?? null;
++            if ($month !== null) {
++                return Carbon::createFromDate((int) $matches[2], $month, 1)->locale('id')->translatedFormat('F Y');
++            }
++        }
++
++        return $value;
+     }
+ 
+ 
+--- a/resources/views/report/invoice/pdf_invoice.blade.php
++++ b/resources/views/report/invoice/pdf_invoice.blade.php
+@@ -120,7 +120,7 @@
+                         <tr>
+                             <td style="width:20%;">Bulan Tunggakan</td>
+                             <td style="width:4%;">:</td>
+-                            <td style="width: 76%;">{{ $item }}</td>
++                            <td style="width: 76%;">{{ GlobalHelper::monthYearToIndonesian($item) }}</td>
+                         </tr>
+                     @endif
+                     <tr>

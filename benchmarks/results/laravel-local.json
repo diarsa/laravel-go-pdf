@@ -1,0 +1,19 @@
+{
+    "workload": "Full Laravel\/Testbench native table, 33000 generator records",
+    "samples": 1,
+    "php_memory_limit": "128M",
+    "render_seconds": 0.539258542,
+    "php_peak_bytes": 14680064,
+    "records": 33000,
+    "pdf_bytes": 1400857,
+    "wrapper": {
+        "cpu_sys_s": 0.111615,
+        "cpu_user_s": 0.490539,
+        "exit_code": 0,
+        "rss_bytes": 44728320,
+        "seconds": 0.730373167,
+        "status": "ok"
+    },
+    "combined_simultaneous_peak": null,
+    "constraints": "unconstrained macOS M2 host; no real database"
+}
